@@ -1,0 +1,315 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    font-family: "Jost", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("./images/background.png") no-repeat center center/cover;
+}
+
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+}
+.todo-app{
+    width: 100%;
+    max-width: 520px;
+    padding: 2rem;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    color: #fff;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+}
+
+.todo-app h1{
+    font-size: 2rem;
+}
+
+/* Header with theme toggle */
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#theme-toggle{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
+}
+#theme-toggle:hover{ transform: translateY(-1px) scale(1.04); }
+
+.stat-container{
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+width: 100%;
+    
+}
+
+.details{
+    width: 100%;
+}
+
+.details h3{
+    color: #fff;
+}
+
+
+#progressbar{
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 194, 209, 0.3);
+    border-radius: 20px;
+    position: relative;
+    margin-top: 15px;
+}
+
+#progress{
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6f91, #ff8fb0);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+#numbers{
+    display: flex;
+    align-items: center;
+    justify-content:center ;
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(135deg, #ff6f91, #ff8fb0);
+    border: 2px solid rgba(255, 194, 209, 0.3);
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #1a1a1a;
+}
+
+.input-area input{
+   flex : 1;
+   padding: 10px 17px;
+   font-size: 1.1rem;
+   border: none;
+   outline: none;
+   border-radius: 22px;
+    background: rgba(255, 194, 209, 0.3);
+    color: #dbdbdb;
+} 
+
+.input-area input::placeholder{
+    color: #bcbcbc;
+   
+}
+
+.input-area button{
+   display: flex;
+   align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding: 8px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.1rem;
+    background: rgba(255, 194, 209, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.input-area button:hover{
+  transform: scale(1.1);
+  background: #ff6f91;
+}
+
+
+.todos-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    position: relative;
+}
+
+#task-list{
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#task-list li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    color: #fff;
+    position: relative;
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+#task-list li:hover{
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+#task-list input[type="checkbox"] {
+    min-width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    border-radius: 6px;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-right: 8px;
+    position: relative;
+}
+#task-list input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #ff6f91, #ff8fb0);
+    border-color: transparent;
+}
+#task-list input[type="checkbox"]:checked::before {
+    content: '\2713';
+    color: #1a1a1a;
+    position: absolute;
+    left: 3px;
+    top: -1px;
+    font-size: 1rem;
+}
+
+#task-list li span{
+    flex: 1;
+    margin-left: 6px;
+    word-wrap: break-word;
+}
+
+
+#task-list li.completed span{
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+
+
+.empty-image{
+    width: 200px;
+    max-width: 60%;
+    opacity: 0.9;
+    margin: 24px auto 6px;
+    display: none;
+}
+.empty-caption{
+    text-align: center;
+    color: #dbdbdb;
+    font-size: 0.95rem;
+    display: none;
+}
+
+
+
+.input-area{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.task-buttons button{
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.task-buttons button:hover{
+    transform: translateY(-1px) scale(1.03);
+}
+
+.task-buttons .edit-btn{
+    background: linear-gradient(135deg, #ffbf00, #ffd66e);
+    color: #1a1a1a;
+}
+
+.task-buttons .delete-btn{
+    background: linear-gradient(135deg, #ff6f91, #ff8fb0);
+    color: #1a1a1a;
+}
+
+@media(max-width: 600px){
+    .container{
+        margin: 0 20px;
+        padding: 0 10px;
+
+    }
+
+    .todo-app{
+        padding: 1.5rem;
+        gap: 20px;
+    }
+
+    #numbers{
+        width: 60px;
+        height: 60px;
+        font-size: 1rem;
+    }   
+
+
+    .input-area input{
+        font-size: 1rem;
+    }   
+
+    #task-list li{
+        font-size: 1rem;
+    }
+}
